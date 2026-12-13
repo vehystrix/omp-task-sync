@@ -14,8 +14,16 @@ parent waits for the subagent like the pre-19.4 inline behavior. Pass
 
 ### Install
 
-Copy `extensions/task-sync.ts` into your project (`.omp/extensions/`) or user
-config (`~/.omp/extensions/`). No dependencies beyond omp itself.
+Preferred — plugin link (symlinked into the plugin set, watched for changes;
+the repo root `package.json` carries the manifest):
+
+```sh
+omp install /path/to/omp-sync-tools   # local dir → `omp plugin link`
+omp plugin list                       # verify; remove: `omp plugin remove omp-sync-tools`
+```
+
+Alternative — plain copy of `extensions/task-sync.ts` into the project's
+`.omp/extensions/` or `~/.omp/extensions/`. No dependencies beyond omp itself.
 
 ### Verify
 
@@ -57,6 +65,8 @@ an `async` boolean when the shadow is active.
   in the same turn.
 - Extension loads under omp's legacy-pi module loader (helpers inlined in the
   factory; top-level helper scope does not survive the loader transform).
+- `omp install <repo>` (plugin link) loads and registers from a clean
+  directory with no `.omp/extensions/` present.
 
 Not verified here: TUI mode (no PTY in the build sandbox) and `async: true`
 spawn timing (code path is the native result returned unwaited).

@@ -1,0 +1,10 @@
+{
+  "name": "omp-sync-tools",
+  "version": "1.0.0",
+  "description": "omp extensions for subagent spawn control: forced-synchronous task spawns with an async escape hatch",
+  "omp": {
+    "version": "1.0.0",
+    "description": "Forced-synchronous subagent spawns (task tool shadow with async: true escape hatch)",
+    "extensions": ["extensions/task-sync.ts"]
+  }
+}
